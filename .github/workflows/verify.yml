@@ -101,11 +101,18 @@ jobs:
             else
               throwError s!"NON_STANDARD_AXIOMS: {{bad}}"
           """
-          with tempfile.NamedTemporaryFile("w", suffix=".lean", encoding="utf-8", delete=False) as tf:
-              tf.write(src + "\n" + audit)
-              tmp_path = tf.name
+          with tempfile.TemporaryDirectory() as td:
+              src_only = pathlib.Path(td) / "SignedSpectralRadius.lean"
+              src_only.write_text(src.rstrip() + "\n", encoding="utf-8")
+              res0 = subprocess.run(["lean", str(src_only)], capture_output=True, text=True)
+              if res0.returncode != 0:
+                  print(res0.stdout)
+                  print(res0.stderr, file=sys.stderr)
+                  sys.exit(res0.returncode)
 
-          res = subprocess.run(["lean", tmp_path], capture_output=True, text=True)
+              audit_path = pathlib.Path(td) / "Audit.lean"
+              audit_path.write_text("import Lean\n" + src.rstrip() + "\n" + audit, encoding="utf-8")
+              res = subprocess.run(["lean", str(audit_path)], capture_output=True, text=True)
           print(res.stdout)
           if res.stderr:
               print(res.stderr, file=sys.stderr)
