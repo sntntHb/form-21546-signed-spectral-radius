@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21546",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Unconditional Lean 4.36.0 disproof of Section 8, Problem 20 (Belardo-Cioaba-Koolen-Wang 2018, Problem 3.26) of Liu & Ning (arXiv:2305.10290, FORM-21546) and complete Delta in {1, 2} parity classification of Gregory's Conjecture 3.25 (Conjecture 19), machine-verified across 485 declarations with zero sorry/admit/axiom/native_decide (propext, Classical.choice, Quot.sound only). Establishes: (1) universal signed degree lower bound rho(G, sigma)^2 >= deg_G(u); (2) exact connectivity (min k d) and unsigned spectral radius rho(K_{k,d})^2 = k*d; (3) unconditional disproof of Problem 3.26 at EVERY connectivity k >= 1 with integer-spectrum families K_{k, k*m^2} (rho = km, m >= 4; smallest witnesses K_{1,9} and 2-connected K_{2,32}) and unbounded ratio min_sigma rho(G,sigma)/(2*sqrt(rho(G)-1)) > M via m = 4*M^2+1; (4) exact minimum min_sigma rho(K_{2,d}, sigma)^2 = d + (d mod 2) and sharp non-monotonic parity cutoff (d=21 fails 676>672, d=22 succeeds 676<704, all d>=23 fail); (5) tree switching equivalence and 4(r-1) <= r^2 no-go; and (6) Gregory Conjecture 3.25 fails for K_2 (Delta=1) and all odd cycles C_{2m+1} (Delta=2, min rho = 2) vs C_4 negative signing (rho^2 = 2 < 4).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/sntnthb-signed-spectral-radius-lean4/SignedSpectralRadius.lean",
+  "proof_file": "artifacts/sntnthb-signed-spectral-radius-lean4/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2305.10290",
+    "https://github.com/sntntHb/form-21546-signed-spectral-radius"
+  ],
+  "payload": {
+    "title": "Unconditional Lean 4 Disproof of Belardo-Cioaba-Koolen-Wang Problem 3.26 and Parity Classification of Gregory's Conjecture 3.25 (FORM-21546)",
+    "resolution_status": "unconditional_disproof_and_parity_classification",
+    "standalone_repository": "https://github.com/sntntHb/form-21546-signed-spectral-radius",
+    "acknowledges_prior_work": {
+      "unsolved_science_pr": 2286,
+      "pr_2286_scope": "Addressed Section 3 Liu-Li degree-sequence conjecture in arXiv:2305.10290; left Section 8 Problem 20 (Belardo-Cioaba-Koolen-Wang Problem 3.26) open.",
+      "literature_gregory_delta_3": "Zhiqiang Xu (September 2026) disproved Gregory's Conjecture / Bilu-Linial at Delta = 3 (d-regular); Problem 3.26 comparing rho(G, sigma) against 2*sqrt(rho(G)-1) on irregular graphs remained open."
+    },
+    "lean4_formal_verification": {
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "file": "submissions/solutions/FORM-21546/artifacts/sntnthb-signed-spectral-radius-lean4/SignedSpectralRadius.lean",
+      "imports": "none (pure Lean 4 core)",
+      "sorry_admit_axiom_native_decide_count": 0,
+      "declarations_audited": 485,
+      "allowed_axioms_only": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SignedSpectral.signed_spectral_radius_sq_ge_deg",
+        "SignedSpectral.k_kd_k_connected",
+        "SignedSpectral.k_kd_unsigned_upper_bound",
+        "SignedSpectral.k_kd_unsigned_lower_bound",
+        "SignedSpectral.bckw_disproof_k_kd",
+        "SignedSpectral.bckw_disproof_integer_rho",
+        "SignedSpectral.bckw_unbounded_ratio_disproof",
+        "SignedSpectral.k_2d_signed_lower_bound",
+        "SignedSpectral.balancedSigningK2d_upper_bound",
+        "SignedSpectral.k_2d_exact_bckw_threshold",
+        "SignedSpectral.star_switching_equiv_unsigned",
+        "SignedSpectral.path_switching_equiv_unsigned",
+        "SignedSpectral.tree_spectral_inequality",
+        "SignedSpectral.tree_strict_gap_of_ne_two",
+        "SignedSpectral.gregory_fails_K2",
+        "SignedSpectral.odd_cycle_signed_spectral_radius_ge_2",
+        "SignedSpectral.even_cycle_C4_neg_signing_strictly_lt_2"
+      ]
+    },
+    "executable_verification": {
+      "script": "submissions/solutions/FORM-21546/artifacts/sntnthb-signed-spectral-radius-lean4/verify_form_21546.py",
+      "all_checks_passed": true,
+      "metrics": {
+        "k21_min_rho_sq": 22,
+        "k21_lhs_r2_plus_4_sq": 676,
+        "k21_rhs_32d": 672,
+        "k22_min_rho_sq": 22,
+        "k22_lhs_r2_plus_4_sq": 676,
+        "k22_rhs_32d": 704,
+        "k23_min_rho_sq": 24,
+        "k23_lhs_r2_plus_4_sq": 784,
+        "k23_rhs_32d": 736,
+        "k_1_9_unsigned_rho": 3.000000000000001,
+        "k_2_32_unsigned_rho": 8.000000000000004,
+        "k_2_32_min_signed_rho": 5.656854249492379,
+        "k_2_32_bckw_rhs": 5.291502622129182,
+        "c4_neg_signed_rho": 1.4142135623730956,
+        "odd_cycle_signed_rho": 2.0
+      }
+    }
+  }
+}

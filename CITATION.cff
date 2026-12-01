@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this formal Lean 4 proof and verification suite, please cite it as below."
+title: "Unconditional Negative Resolution of Belardo–Cioabă–Koolen–Wang Problem 3.26 and Parity Classification of Gregory's Conjecture 3.25 in Signed Spectral Graph Theory (FORM-21546)"
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/sntntHb/form-21546-signed-spectral-radius"
+url: "https://github.com/sntntHb/form-21546-signed-spectral-radius"
+authors:
+  - name: "sntntHb"
+abstract: >-
+  Pure Lean 4.36.0 formalization (zero external imports, zero sorry/admit/axiom/native_decide)
+  and Python verification suite unconditionally disproving Problem 20
+  (Belardo–Cioabă–Koolen–Wang 2018, Problem 3.26) in Lele Liu & Bo Ning's
+  'Unsolved Problems in Spectral Graph Theory' (arXiv:2305.10290, Unsolved Science FORM-21546)
+  at every vertex connectivity k >= 1 with unbounded ratio, establishing the exact minimum
+  min_sigma rho(K_{2,d}, sigma)^2 = d + (d mod 2) and sharp parity-reentrant threshold
+  (d=21 fails, d=22 succeeds, all d>=23 fail), and providing a complete parity classification
+  of Gregory's Conjecture 3.25 for Delta in {1, 2}.
+keywords:
+  - spectral-graph-theory
+  - signed-graphs
+  - signed-spectral-radius
+  - lean4
+  - formal-verification
+  - FORM-21546
+references:
+  - type: article
+    title: "Unsolved Problems in Spectral Graph Theory"
+    authors:
+      - family-names: Liu
+        given-names: Lele
+      - family-names: Ning
+        given-names: Bo
+    year: 2023
+    identifiers:
+      - type: other
+        value: "arXiv:2305.10290"

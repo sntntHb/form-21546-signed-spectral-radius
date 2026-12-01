@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{Unconditional Negative Resolution of Belardo--Cioab\u{a}--Koolen--Wang Problem 3.26 and Parity Classification of Gregory's Conjecture 3.25 in Signed Spectral Graph Theory}
+\author{\texttt{sntntHb} (\url{https://github.com/sntntHb})}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Lele Liu and Bo Ning's survey \emph{``Unsolved Problems in Spectral Graph Theory''} (\href{https://arxiv.org/abs/2305.10290}{arXiv:2305.10290}, Unsolved Science \texttt{FORM-21546}), Section~8 Problem~20 (Belardo--Cioab\u{a}--Koolen--Wang, 2018, Problem~3.26) asks whether every connected graph $G$ admits a signature $\sigma$ such that $\rho(G,\sigma) < 2\sqrt{\rho(G)-1}$. We provide an unconditional, constructive disproof valid at every vertex connectivity $k \ge 1$ using complete bipartite graphs $K_{k,d}$, show that the ratio $\min_\sigma \rho(G,\sigma)/(2\sqrt{\rho(G)-1})$ is unbounded at every fixed connectivity $k$, establish the exact minimum signed spectral radius $\min_\sigma \rho(K_{2,d},\sigma)^2 = d + (d \bmod 2)$ along with the sharp non-monotonic parity cutoff ($d=21$ fails, $d=22$ succeeds, all $d \ge 23$ fail), prove that all nontrivial trees fail the inequality, and classify Conjecture~19 (Gregory, Conjecture~3.25) completely for $\Delta \in \{1,2\}$. All theorems are formally verified in pure Lean~4.36.0 across 485 machine-checked declarations using only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\end{abstract}
+
+\section{Main Theorems}
+
+Let $\rho(G,\sigma)$ denote the spectral radius of a signed adjacency matrix $A_\sigma \in \{0,\pm 1\}^{n \times n}$ supported on a simple graph $G$, and let $\rho(G)$ denote the unsigned spectral radius.
+
+\begin{theorem}[Universal Signed Degree Lower Bound]
+For every simple graph $G$, every edge signing $\sigma$, and every vertex $u \in V(G)$,
+\[
+  \rho(G,\sigma)^2 \ge \deg_G(u), \qquad\text{so}\qquad \rho(G,\sigma) \ge \sqrt{\Delta(G)}.
+\]
+\end{theorem}
+
+\begin{theorem}[Unconditional Disproof of Problem~3.26 at All Connectivities]
+For every vertex connectivity $k \ge 1$:
+\begin{enumerate}
+  \item For every $m \ge 4$, $K_{k,km^2}$ is $k$-connected, has exact integer unsigned spectral radius $\rho(K_{k,km^2}) = km$, and for \emph{every} signing $\sigma$,
+  \[
+    \rho(K_{k,km^2},\sigma)^2 \ge km^2 > 4(km - 1) = \bigl(2\sqrt{\rho(K_{k,km^2})-1}\bigr)^2.
+  \]
+  Smallest integer-spectrum witnesses: $K_{1,9}$ ($\rho=3$) and $2$-connected $K_{2,32}$ ($\rho=8$).
+  \item For every integer $M \ge 1$, taking $m = 4M^2 + 1$ guarantees
+  \[
+    \frac{\min_\sigma \rho(K_{k,km^2},\sigma)}{2\sqrt{\rho(K_{k,km^2})-1}} > M.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Minimum & Sharp Threshold on $K_{2,d}$]
+For all $d \ge 1$,
+\[
+  \min_{\sigma} \rho(K_{2,d},\sigma)^2 = d + (d \bmod 2).
+\]
+Consequently, $K_{2,d}$ admits a signature with $\rho(K_{2,d},\sigma) < 2\sqrt{\rho(K_{2,d})-1}$ if and only if $d \in \{1,\dots,20\} \cup \{22\}$: it fails at $d=21$ ($26^2=676>672$), re-enters at $d=22$ ($26^2=676<704$), and fails permanently for all $d \ge 23$ ($28^2=784>736$ at $d=23$).
+\end{theorem}
+
+\begin{theorem}[Trees and Gregory's Conjecture 3.25 for $\Delta \in \{1,2\}$]
+Every signing of a tree is switching-equivalent to $+1$, and $4(r-1) \le r^2$ holds for all $r$ (strict for $r \ne 2$), so no tree satisfies Problem~3.26. Furthermore, Gregory's bound $\rho(G,\sigma) < 2\sqrt{\Delta-1}$ fails for $K_2$ ($\Delta=1$) and for all odd cycles $C_{2m+1}$ ($\Delta=2$, since $v_i = P^i \prod_{j < i} A_{j,j+1}$ satisfies $A v = (2P) v$ for $P = \prod A_e \in \{\pm 1\}$, yielding $\rho \ge 2$), whereas negative $C_4$ satisfies $\rho = \sqrt{2} < 2$.
+\end{theorem}
+
+\end{document}

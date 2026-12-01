@@ -1,0 +1,44 @@
+{
+  "title": "Unconditional Negative Resolution of Belardo–Cioabă–Koolen–Wang Problem 3.26 and Parity Classification of Gregory's Conjecture 3.25 in Signed Spectral Graph Theory (FORM-21546)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Formal Lean 4.36.0 proof (zero external imports, zero sorry/admit/axiom/native_decide, strictly propext/Classical.choice/Quot.sound) and independent Python numerical/adversarial verification resolving Section 8, Problem 20 (Belardo–Cioabă–Koolen–Wang Problem 3.26) of Lele Liu & Bo Ning, 'Unsolved Problems in Spectral Graph Theory' (arXiv:2305.10290, Unsolved Science FORM-21546), together with complete Delta in {1,2} parity classification of Conjecture 19 (Gregory's Conjecture 3.25). Establishes: (1) universal signed degree lower bound rho(G, sigma)^2 >= deg_G(u); (2) unconditional disproof of Problem 3.26 at EVERY vertex connectivity k >= 1 via K_{k,d}, with integer spectral radius families K_{k, k*m^2} (rho = km; smallest witnesses K_{1,9} and 2-connected K_{2,32}) and unbounded ratio min_sigma rho(G, sigma)/(2*sqrt(rho(G)-1)) > M for all M >= 1 via m = 4*M^2 + 1; (3) exact minimum min_sigma rho(K_{2,d}, sigma)^2 = d + (d mod 2) and sharp parity-reentrant cutoff (d=21 fails 676>672, d=22 succeeds 676<704, all d>=23 fail); (4) all nontrivial trees fail Problem 3.26 via switching equivalence and 4(r-1) <= r^2; and (5) Gregory's Conjecture 3.25 fails for K_2 (Delta=1) and all odd cycles C_{2m+1} (Delta=2, min rho = 2) while C_4 with a negative edge achieves rho = sqrt(2) < 2.",
+  "creators": [
+    {
+      "name": "sntntHb",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "spectral graph theory",
+    "signed graphs",
+    "signed spectral radius",
+    "Bilu-Linial",
+    "Belardo-Cioaba-Koolen-Wang",
+    "Gregory conjecture",
+    "complete bipartite graphs",
+    "Lean 4",
+    "formal verification",
+    "FORM-21546",
+    "arXiv:2305.10290"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2305.10290",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/sntntHb/form-21546-signed-spectral-radius",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Okidoki9903/unsolved-science/pull/3435",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
