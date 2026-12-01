@@ -1,7 +1,8 @@
 # Unconditional Disproof of Belardo–Cioabă–Koolen–Wang Problem 3.26 & Parity Classification of Gregory's Conjecture 3.25 (`FORM-21546`)
 
 [![Verify Lean 4 Proof & Adversarial Traces](https://github.com/sntntHb/form-21546-signed-spectral-radius/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/form-21546-signed-spectral-radius/actions/workflows/verify.yml)
-<!-- ZENODO_DOI_BADGE -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24718045.svg)](https://doi.org/10.5281/zenodo.24718045)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24718044.svg)](https://doi.org/10.5281/zenodo.24718044)
 
 Machine-verified **Lean 4.36.0** formalization (zero external imports, zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`; strictly `propext`, `Classical.choice`, `Quot.sound`) and independent Python numerical/adversarial verification resolving **Section 8, Problem 20** (Belardo–Cioabă–Koolen–Wang 2018, Problem 3.26) and classifying **Section 8, Conjecture 19** ($\Delta \in \{1, 2\}$, Gregory 2018, Conjecture 3.25) in:
 
@@ -55,3 +56,6 @@ python3 verify_adversarial_traces.py
 ```
 
 - **Unsolved Science Submission:** [Okidoki9903/unsolved-science#3435](https://github.com/Okidoki9903/unsolved-science/pull/3435) (`FORM-21546`)
+- **Zenodo Archive (`v1.0.0`):** [`10.5281/zenodo.24718045`](https://doi.org/10.5281/zenodo.24718045) ([Record](https://zenodo.org/records/24718045))
+- **Zenodo Concept DOI (all versions):** [`10.5281/zenodo.24718044`](https://doi.org/10.5281/zenodo.24718044)
+- **GitHub Release:** [`v1.0.0`](https://github.com/sntntHb/form-21546-signed-spectral-radius/releases/tag/v1.0.0)

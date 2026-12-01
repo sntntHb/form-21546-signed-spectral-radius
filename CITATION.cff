@@ -3,6 +3,14 @@ message: "If you use this formal Lean 4 proof and verification suite, please cit
 title: "Unconditional Negative Resolution of Belardo–Cioabă–Koolen–Wang Problem 3.26 and Parity Classification of Gregory's Conjecture 3.25 in Signed Spectral Graph Theory (FORM-21546)"
 version: 1.0.0
 date-released: 2026-12-01
+doi: 10.5281/zenodo.24718045
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24718045
+    description: "Version 1.0.0 Zenodo DOI"
+  - type: doi
+    value: 10.5281/zenodo.24718044
+    description: "Zenodo Concept DOI (all versions)"
 license: MIT
 repository-code: "https://github.com/sntntHb/form-21546-signed-spectral-radius"
 url: "https://github.com/sntntHb/form-21546-signed-spectral-radius"
