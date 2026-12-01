@@ -357,7 +357,7 @@ theorem finSum_ite_eq {n : Nat} (u : Fin n) (f : Fin n → Int) :
       have hz : finSum m (fun i => if i.castSucc = u then f i.castSucc else 0) = 0 := by
         rw [finSum_congr (fun i => ite_eq_right (hcast i)), finSum_zero_fun]
       have hu_eq : (⟨m, Nat.lt_succ_self m⟩ : Fin (m + 1)) = u := Fin.ext hu.symm
-      rw [hz, if_pos hu_eq, hu_eq]
+      rw [hz, ite_eq_left hu_eq, hu_eq]
       omega
     · have hum : u.val < m := by omega
       let u' : Fin m := ⟨u.val, hum⟩
@@ -370,7 +370,7 @@ theorem finSum_ite_eq {n : Nat} (u : Fin n) (f : Fin n → Int) :
         intro i
         by_cases hiu : i = u'
         · have hc : i.castSucc = u := (hcast_iff i).mpr hiu
-          rw [if_pos hc, if_pos hiu]
+          rw [ite_eq_left hc, ite_eq_left hiu]
         · have hc : ¬(i.castSucc = u) := fun h => hiu ((hcast_iff i).mp h)
           rw [ite_eq_right hc, ite_eq_right hiu]
       have hs : finSum m (fun i => if i.castSucc = u then f i.castSucc else 0) = f u'.castSucc := by
@@ -605,7 +605,7 @@ theorem signed_spectral_radius_sq_ge_deg {n : Nat} {G : SimpleGraph n} {A : Fin 
     intro i
     rw [hmv i]
     by_cases hadj : G.adj u i = true
-    · rw [if_pos hadj]
+    · rw [ite_eq_left hadj]
       have hadj' : G.adj i u = true := by rw [G.symm]; exact hadj
       rcases hA.edge_pm1 i u hadj' with h1 | hm1
       · rw [h1]; rfl
@@ -663,7 +663,7 @@ theorem k_kd_deg_left (k d : Nat) (u : Fin (k + d)) (hu : u.val < k) :
 If `1 ≤ k`, `1 ≤ d`, and fewer than `min k d` vertices are removed (`S : Fin (k+d) → Bool`),
 at least one vertex survives on each side, so any two surviving vertices are either adjacent
 or share a common surviving neighbor (connected with diameter ≤ 2). -/
-theorem k_kd_k_connected (k d : Nat) (hk : 1 ≤ k) (hd : 1 ≤ d) (S : Fin (k + d) → Bool)
+theorem k_kd_k_connected (k d : Nat) (_hk : 1 ≤ k) (_hd : 1 ≤ d) (S : Fin (k + d) → Bool)
     (hcut : finSum (k + d) (fun i => if S i then 1 else 0) < (min k d : Int)) :
     ∀ u v : Fin (k + d), S u = false → S v = false →
       (completeBipartite k d).adj u v = true ∨
@@ -820,7 +820,7 @@ theorem k_kd_unsigned_upper_bound (k d : Nat) :
   rw [Int.mul_add]
   omega
 
-theorem k_kd_unsigned_lower_bound (k d : Nat) (hk : 1 ≤ k) (hd : 1 ≤ d) {R2 : Q}
+theorem k_kd_unsigned_lower_bound (k d : Nat) (hk : 1 ≤ k) (_hd : 1 ≤ d) {R2 : Q}
     (hspec : IsSpectralUpperBoundSq (unsignedAdj (completeBipartite k d)) R2) :
     Q.ofNat (k * d) ≤q R2 := by
   let v : Fin (k + d) → Int := fun i => if i.val < k then 1 else 0
@@ -1074,10 +1074,10 @@ theorem k_2d_signed_lower_bound (d : Nat) (hd : 1 ≤ d)
       rw [finSum_succ, finSum_succ, finSum_zero]; simp [v_minus]
     have hfr : ∀ j : Fin d, v_minus ⟨2 + j.val, Nat.add_lt_add_left j.isLt 2⟩ *
         v_minus ⟨2 + j.val, Nat.add_lt_add_left j.isLt 2⟩ = 0 := by
-      intro j; have h0 : 2 + j.val ≠ 0 := by omega
+      intro j
       have h1 : 2 + j.val ≠ 1 := by omega
       change (if 2 + j.val = 0 then (1 : Int) else if 2 + j.val = 1 then -1 else 0) * _ = 0
-      simp [h0, h1]
+      simp [h1]
     rw [hl, finSum_congr hfr, finSum_zero_fun]; omega
   have hvp_mv : normSq (matVec A v_plus) = 2 * ((d : Int) + S) := by
     unfold normSq; rw [finSum_split 2 d]
@@ -1178,10 +1178,10 @@ theorem k_2d_signed_lower_bound (d : Nat) (hd : 1 ≤ d)
       have hfr : ∀ j : Fin d, A ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.le_add_right 2 d)⟩
           ⟨2 + j.val, Nat.add_lt_add_left j.isLt 2⟩ *
           v_minus ⟨2 + j.val, Nat.add_lt_add_left j.isLt 2⟩ = 0 := by
-        intro j; have h0 : 2 + j.val ≠ 0 := by omega
+        intro j
         have h1 : 2 + j.val ≠ 1 := by omega
         change _ * (if 2 + j.val = 0 then (1 : Int) else if 2 + j.val = 1 then -1 else 0) = 0
-        simp [h0, h1]
+        simp [h1]
       rw [finSum_congr hfl, finSum_zero_fun, finSum_congr hfr, finSum_zero_fun]; omega
     have hl2 : ∀ i : Fin 2,
         matVec A v_minus ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.le_add_right 2 d)⟩ *
@@ -1212,10 +1212,10 @@ theorem k_2d_signed_lower_bound (d : Nat) (hd : 1 ≤ d)
       have hfr : ∀ j' : Fin d, A ⟨2 + j.val, Nat.add_lt_add_left j.isLt 2⟩
           ⟨2 + j'.val, Nat.add_lt_add_left j'.isLt 2⟩ *
           v_minus ⟨2 + j'.val, Nat.add_lt_add_left j'.isLt 2⟩ = 0 := by
-        intro j'; have h0 : 2 + j'.val ≠ 0 := by omega
+        intro j'
         have h1 : 2 + j'.val ≠ 1 := by omega
         change _ * (if 2 + j'.val = 0 then (1 : Int) else if 2 + j'.val = 1 then -1 else 0) = 0
-        simp [h0, h1]
+        simp [h1]
       rw [h1, finSum_congr hfr, finSum_zero_fun]; omega
     have hsq_j : ∀ j : Fin d,
         matVec A v_minus ⟨2 + j.val, Nat.add_lt_add_left j.isLt 2⟩ *
@@ -1270,14 +1270,10 @@ theorem balancedSigningK2d_isSigning (d : Nat) :
       have hnv : ¬(2 ≤ v.val) := by omega
       simp [hu, hv, hnu, hnv]
     · have hv2 : 2 ≤ v.val := by omega
-      have hnu : ¬(2 ≤ u.val) := by omega
-      simp [hu, hv, hv2, hnu]
+      simp [hu, hv, hv2]
     · have hu2 : 2 ≤ u.val := by omega
-      have hnv : ¬(2 ≤ v.val) := by omega
-      simp [hu, hv, hu2, hnv]
-    · have hu2 : 2 ≤ u.val := by omega
-      have hv2 : 2 ≤ v.val := by omega
-      simp [hu, hv, hu2, hv2]
+      simp [hu, hv, hu2]
+    · simp [hu, hv]
   edge_pm1 u v hadj := by
     unfold completeBipartite at hadj
     dsimp only at hadj
@@ -1360,7 +1356,7 @@ theorem balancedSigningK2d_upper_bound (d : Nat) :
       by_cases hj : j.val % 2 = 0
       · simp [isEv, isOd, hj]
       · have hj1 : j.val % 2 = 1 := by omega
-        simp [isEv, isOd, hj, hj1]
+        simp [isEv, isOd, hj1]
     rw [hl, ← hr]
   have hz0 : matVec A v ⟨0, by omega⟩ = E + O := by
     unfold matVec; rw [finSum_split 2 d]
@@ -1375,7 +1371,7 @@ theorem balancedSigningK2d_upper_bound (d : Nat) :
       by_cases hj : j.val % 2 = 0
       · simp [isEv, isOd, hj]
       · have hj1 : j.val % 2 = 1 := by omega
-        simp [isEv, isOd, hj, hj1]
+        simp [isEv, isOd, hj1]
     rw [hl, hr]; omega
   have hz1 : matVec A v ⟨1, by omega⟩ = E - O := by
     unfold matVec; rw [finSum_split 2 d]
@@ -1390,7 +1386,7 @@ theorem balancedSigningK2d_upper_bound (d : Nat) :
         rw [ha]; simp [isEv, isOd, hj]
       · have hj1 : j.val % 2 = 1 := by omega
         have ha : A ⟨1, by omega⟩ ⟨2 + j.val, by omega⟩ = -1 := by simp [A, balancedSigningK2d, hj]
-        rw [ha]; simp [isEv, isOd, hj, hj1]
+        rw [ha]; simp [isEv, isOd, hj1]
     rw [hl, hr]; omega
   have hleft_sq : matVec A v ⟨0, by omega⟩ * matVec A v ⟨0, by omega⟩ +
       matVec A v ⟨1, by omega⟩ * matVec A v ⟨1, by omega⟩ ≤ ((d + d % 2 : Nat) : Int) * (QE + QO) := by
@@ -1466,7 +1462,7 @@ theorem balancedSigningK2d_upper_bound (d : Nat) :
       by_cases hj : j.val % 2 = 0
       · simp [isEv, isOd, hj]
       · have hj1 : j.val % 2 = 1 := by omega
-        simp [isEv, isOd, hj, hj1]
+        simp [isEv, isOd, hj1]
     rcases even_odd_counts d with ⟨hcE, hcO⟩
     rw [hsplit, hcE, hcO]
     have hexp_p : (x0 + x1) * (x0 + x1) = (x0 * x0 + x1 * x1) + 2 * (x0 * x1) := by
@@ -1629,9 +1625,9 @@ theorem star_switching_equiv_unsigned (d : Nat) (A : Fin (1 + d) → Fin (1 + d)
   refine ⟨s, ?_, ?_⟩
   · intro i
     by_cases hi : i.val = 0
-    · have his : s i = 1 := if_pos hi
+    · have his : s i = 1 := ite_eq_left hi
       rw [his]; rfl
-    · have his : s i = A z i := if_neg hi
+    · have his : s i = A z i := ite_eq_right hi
       have hi1 : 1 ≤ i.val := by omega
       have hadj : (completeBipartite 1 d).adj z i = true := by
         unfold completeBipartite; simp [z, hi1]
@@ -1651,8 +1647,8 @@ theorem star_switching_equiv_unsigned (d : Nat) (A : Fin (1 + d) → Fin (1 + d)
       have hadj : (completeBipartite 1 d).adj u v = true := by
         unfold completeBipartite; simp [hu, hv1]
       have hu_eq : u = z := Fin.ext hu
-      have hsu : s u = 1 := if_pos hu
-      have hsv : s v = A z v := if_neg hv
+      have hsu : s u = 1 := ite_eq_left hu
+      have hsv : s v = A z v := ite_eq_right hv
       have hauv : A u v = A z v := congrFun (congrArg A hu_eq) v
       have hadj_z : (completeBipartite 1 d).adj z v = true := by rw [← hu_eq]; exact hadj
       rw [hsu, hsv, Int.one_mul, hauv]
@@ -1663,8 +1659,8 @@ theorem star_switching_equiv_unsigned (d : Nat) (A : Fin (1 + d) → Fin (1 + d)
       have hadj : (completeBipartite 1 d).adj u v = true := by
         unfold completeBipartite; simp [hu1, hv]
       have hv_eq : v = z := Fin.ext hv
-      have hsv : s v = 1 := if_pos hv
-      have hsu : s u = A z u := if_neg hu
+      have hsv : s v = 1 := ite_eq_left hv
+      have hsu : s u = A z u := ite_eq_right hu
       have hauv : A u v = A u z := congrArg (A u) hv_eq
       have hadj_z : (completeBipartite 1 d).adj z u = true := by
         rw [(completeBipartite 1 d).symm, ← hv_eq]; exact hadj
@@ -1693,9 +1689,9 @@ private def pathSignRec (n : Nat) (A : Fin n → Fin n → Int) : Nat → Int
 
 private theorem pathSignRec_succ (n : Nat) (A : Fin n → Fin n → Int) (k : Nat) (hk : k + 1 < n) :
     pathSignRec n A (k + 1) = A ⟨k, Nat.lt_trans (Nat.lt_succ_self k) hk⟩ ⟨k + 1, hk⟩ * pathSignRec n A k :=
-  dif_pos hk
+  dite_eq_left hk
 
-theorem path_switching_equiv_unsigned (n : Nat) (hn : 1 ≤ n) (A : Fin n → Fin n → Int)
+theorem path_switching_equiv_unsigned (n : Nat) (_hn : 1 ≤ n) (A : Fin n → Fin n → Int)
     (hA : IsSigning (pathGraph n) A) :
     ∃ s : Fin n → Int, (∀ i, s i * s i = 1) ∧
       ∀ u v, s u * A u v * s v = unsignedAdj (pathGraph n) u v := by
@@ -1824,7 +1820,7 @@ private def prefixEdgeProd (N : Nat) (A : Fin N → Fin N → Int) : Nat → Int
 private theorem prefixEdgeProd_succ (N : Nat) (A : Fin N → Fin N → Int) (k : Nat) (hk : k < N) :
     prefixEdgeProd N A (k + 1) =
       prefixEdgeProd N A k * A ⟨k, hk⟩ ⟨(k + 1) % N, Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le k) hk)⟩ :=
-  dif_pos hk
+  dite_eq_left hk
 
 private theorem prefixEdgeProd_sq (N : Nat) (hN : 3 ≤ N) (A : Fin N → Fin N → Int)
     (hA : IsSigning (cycleGraph N) A) (k : Nat) (hk : k ≤ N) :
@@ -1950,10 +1946,10 @@ theorem odd_cycle_signed_spectral_radius_ge_2 (m : Nat) (hm : 1 ≤ m)
     intro i
     apply Fin.ext
     by_cases hi0 : i.val = 0
-    · simp only [predFin, succFin, dif_pos hi0]
+    · simp only [predFin, succFin, dite_eq_left hi0]
       have h2m1 : (2 * m + 1) % N = 0 := Nat.mod_self N
       omega
-    · simp only [predFin, succFin, dif_neg hi0]
+    · simp only [predFin, succFin, dite_eq_right hi0]
       have hlt : i.val - 1 + 1 < N := by omega
       rw [Nat.mod_eq_of_lt hlt]
       omega
@@ -1985,9 +1981,9 @@ theorem odd_cycle_signed_spectral_radius_ge_2 (m : Nat) (hm : 1 ≤ m)
       by_cases hi0 : i.val = 0
       · have hs : sIdx.val = 1 := by
           simp only [sIdx, succFin, hi0]; exact Nat.mod_eq_of_lt (by omega)
-        have hp : pIdx.val = 2 * m := by simp only [pIdx, predFin, dif_pos hi0]
+        have hp : pIdx.val = 2 * m := by simp only [pIdx, predFin, dite_eq_left hi0]
         omega
-      · have hp : pIdx.val = i.val - 1 := by simp only [pIdx, predFin, dif_neg hi0]
+      · have hp : pIdx.val = i.val - 1 := by simp only [pIdx, predFin, dite_eq_right hi0]
         by_cases hilast : i.val + 1 < N
         · have hs : sIdx.val = i.val + 1 := by
             simp only [sIdx, succFin]; exact Nat.mod_eq_of_lt hilast
@@ -2016,13 +2012,13 @@ theorem odd_cycle_signed_spectral_radius_ge_2 (m : Nat) (hm : 1 ≤ m)
                       by_cases hj1 : j.val + 1 < N
                       · rw [Nat.mod_eq_of_lt hj1] at hc2; omega
                       · omega
-                    simp only [pIdx, predFin, dif_pos hi0, hj_last]
+                    simp only [pIdx, predFin, dite_eq_left hi0, hj_last]
                   · have hj_prev : j.val = i.val - 1 := by
                       by_cases hj1 : j.val + 1 < N
                       · rw [Nat.mod_eq_of_lt hj1] at hc2; omega
                       · have hjN : j.val + 1 = N := by omega
                         rw [hjN, Nat.mod_self] at hc2; exact False.elim (hi0 hc2.symm)
-                    simp only [pIdx, predFin, dif_neg hi0, hj_prev]
+                    simp only [pIdx, predFin, dite_eq_right hi0, hj_prev]
               · simp [hc]
             rw [hA.nonedge_zero i j hnot]; simp [hs, hp]
       rw [finSum_congr hf, finSum_add, finSum_ite_eq sIdx, finSum_ite_eq pIdx]
@@ -2058,9 +2054,9 @@ theorem c4NegSigning_isSigning : IsSigning (cycleGraph 4) c4NegSigning where
     rw [(cycleGraph 4).symm u v, hneg]
   edge_pm1 u v hadj := by
     unfold c4NegSigning
-    rw [if_pos hadj]
+    rw [ite_eq_left hadj]
     by_cases h : isC4NegEdge u v = true
-    · right; exact if_pos h
+    · right; exact ite_eq_left h
     · left; exact ite_eq_right h
   nonedge_zero u v hnot := by
     unfold c4NegSigning; simp [hnot]
